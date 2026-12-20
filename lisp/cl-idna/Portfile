@@ -1,0 +1,27 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           common_lisp 1.0
+PortGroup           github 1.0
+
+github.setup        antifuchs idna a9ca49fb9a9c75dc27e431c052d5ef0dde44586e
+name                cl-${github.project}
+version             0.2.2.20260908
+revision            0
+categories-append   devel
+maintainers         nomaintainer
+license             MIT
+
+description         IDNA (international domain names) string encoding \
+                    and decoding routines
+long_description    {*}${description}
+
+checksums           rmd160  05523e5e0ebd3a5fb444e92842c00d71b62cfb3d \
+                    sha256  2ccab90ea6e48f07faa2a5739ac310111e9a9419b01e4e0687ddb6ff4a0d2295 \
+                    size    6308
+github.tarball_from archive
+
+# https://github.com/antifuchs/idna/issues/2
+patchfiles          patch-decode-case-flags-list.diff
+
+depends_lib-append  port:cl-split-sequence

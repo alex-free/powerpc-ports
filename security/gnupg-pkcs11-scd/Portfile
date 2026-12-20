@@ -1,0 +1,31 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem              1.0
+PortGroup               github 1.0
+
+name                    gnupg-pkcs11-scd
+github.setup            alonbl ${name} 0.11.0 ${name}-
+revision                0
+categories              security
+license                 BSD
+maintainers             {@sstallion gmail.com:sstallion} openmaintainer
+
+description             GnuPG PKCS#11 Smart-Card Daemon
+long_description        gnupg-pkcs11 is a project to implement a BSD-licensed \
+                        smart-card daemon to enable the use of PKCS#11 tokens \
+                        with GnuPG.
+
+use_bzip2               yes
+
+checksums               rmd160  1292f74f36e6def6df20341396807c032729c434 \
+                        sha256  954787e562f2b3d9294212c32dd0d81a2cd37aca250e6685002d2893bb959087 \
+                        size    154497
+github.tarball_from     releases
+
+depends_lib             port:gnupg2 \
+                        port:libgcrypt \
+                        port:pkcs11-helper
+
+configure.args-append   --with-libassuan-prefix=${prefix} \
+                        --with-libgcrypt-prefix=${prefix} \
+                        --with-libgpg-error-prefix=${prefix}

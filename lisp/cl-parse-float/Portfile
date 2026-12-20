@@ -1,0 +1,21 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           common_lisp 1.0
+PortGroup           github 1.0
+
+github.setup        soemraws parse-float 622e582260a848fbe45e2de88b2a6f98540d8624
+name                cl-${github.project}
+version             20250925
+revision            0
+categories-append   devel
+maintainers         nomaintainer
+license             public-domain
+description         Parse a floating point value from a string
+long_description    {*}${description} in Common Lisp.
+checksums           rmd160  a74f694b5e75e248f6d7eb7e7f0d02f2d0cc6231 \
+                    sha256  0108df3460a4f94353f09050859d8d2fa6654458445ec63eafdb08ff0c710c87 \
+                    size    4803
+github.tarball_from archive
+
+depends_lib-append  port:cl-alexandria

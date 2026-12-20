@@ -1,0 +1,39 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem              1.0
+PortGroup               common_lisp 1.0
+PortGroup               github 1.0
+
+github.setup            melisgl named-readtables d1978a418fa851471b9948eb486404c849d40b5d
+name                    cl-named-readtables
+version                 20261201
+revision                0
+categories-append       devel
+maintainers             nomaintainer
+license                 BSD
+
+description             Named-Readtables is a library that provides a namespace for readtables akin to the already-existing namespace of packages
+long_description        {*}${description}
+
+checksums               rmd160  98e189a2219c317c580b2648f594c741c8623fc9 \
+                        sha256  79d20748e3b83ad1b4fe2d20cac23fb60fe05da8d78117253fa30d9261beb8c7 \
+                        size    28868
+github.tarball_from     archive
+
+if {${subport} eq ${name}} {
+    depends_lib-append  port:cl-mgl-pax-bootstrap
+
+    common_lisp.systems named-readtables.asd
+
+    # To prevent dependency loop tests at dedicated subport
+    test.run            no
+}
+
+subport ${name}-test {
+    depends_lib-append  port:cl-named-readtables \
+                        port:cl-try
+
+    common_lisp.systems named-readtables-test.asd
+
+    livecheck.type      none
+}

@@ -1,0 +1,30 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           common_lisp 1.0
+PortGroup           github 1.0
+
+github.setup        fukamachi fast-http 0.3.1 v
+name                cl-${github.project}
+revision            0
+epoch               1
+categories-append   devel
+maintainers         nomaintainer
+license             MIT
+description         fast HTTP request/response parser for Common Lisp
+long_description    A {*}${description}.
+checksums           rmd160  c4c5cf87201790bfca0be5636fed3852b5f61dae \
+                    sha256  3fd251e424bb2d7cce41b0178f710e223efc1da2577ec15e457cf335c6b96c55 \
+                    size    51944
+github.tarball_from archive
+
+depends_lib-append  port:cl-alexandria \
+                    port:cl-babel \
+                    port:cl-interpol \
+                    port:cl-log4cl \
+                    port:cl-proc-parse \
+                    port:cl-prove \
+                    port:cl-smart-buffer \
+                    port:cl-syntax \
+                    port:cl-utilities \
+                    port:cl-xsubseq

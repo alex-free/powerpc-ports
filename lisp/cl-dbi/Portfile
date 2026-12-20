@@ -1,0 +1,32 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           github 1.0
+PortGroup           common_lisp 1.0
+
+github.setup        fukamachi cl-dbi 2f4f8b474317bef491bad0c67f52a6073fc950f6
+version             20260211
+revision            0
+categories-append   devel
+maintainers         nomaintainer
+license             LLGPL
+description         Database independent interface for Common Lisp
+long_description    {*}${description}
+checksums           rmd160  237a305804e6178a9224cf99631955e2aaf43a4b \
+                    sha256  e76344a77dc15ba94d69ac12207b06d87df6fd6169d7448638b4445d2cf3c027 \
+                    size    22449
+github.tarball_from archive
+
+depends_lib-append  port:cl-alexandria \
+                    port:cl-closer-mop \
+                    port:cl-mysql \
+                    port:cl-postgres \
+                    port:cl-rove \
+                    port:cl-sqlite \
+                    port:cl-trivial-garbage \
+                    port:cl-trivial-types
+
+common_lisp.threads     yes
+# Build and tests requires real MySQL and PostgreSQL
+common_lisp.build_run   no
+test.run                no

@@ -1,0 +1,32 @@
+# -*- coding: utf-8; mode: tcl; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- vim:fenc=utf-8:ft=tcl:et:sw=4:ts=4:sts=4
+
+PortSystem          1.0
+PortGroup           common_lisp 1.0
+PortGroup           github 1.0
+
+github.setup        osicat osicat 68732bd7ac69744303ac805e1bfbbbc02e49c0a3
+name                cl-osicat
+version             20251008
+revision            0
+categories-append   devel
+maintainers         nomaintainer
+license             MIT
+
+description         Osicat is a lightweight operating system interface \
+                    for Common Lisp
+long_description    {*}${description}
+checksums           rmd160  8334d236d1f12326d7bd177f0bf813582441c58a \
+                    sha256  51dd18c10717a1507238ab59725ad8eab6ca44adf59b96af8e06022f95c23ce1 \
+                    size    66965
+github.tarball_from archive
+
+if {${os.platform} eq "darwin" && ${os.major} < 16} {
+    patchfiles      darwin.diff
+}
+
+depends_lib-append  port:cl-alexandria \
+                    port:cl-cffi \
+                    port:cl-rt \
+                    port:cl-trivial-features
+
+common_lisp.ffi     yes
