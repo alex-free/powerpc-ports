@@ -1,0 +1,11 @@
+--- a/kde-modules/KDEInstallDirsCommon.cmake
++++ b/kde-modules/KDEInstallDirsCommon.cmake
+@@ -238,7 +238,7 @@
+ endmacro()
+ 
+ if(APPLE)
+-    _define_absolute(BUNDLEDIR "/Applications/KDE"
++    _define_absolute(BUNDLEDIR "@APPLICATIONSDIR@/KF5"
+         "application bundles"
+         BUNDLE_INSTALL_DIR)
+ endif()
